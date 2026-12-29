@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VALENTINO — Parfums | Minimalist Editorial Concept</title>
+  <meta name="description" content="A clean, Notion-inspired editorial showcase for Valentino Haute Parfumerie. Interactive fragrance explorer, olfactory bento architecture, and curated collection.">
+  <meta property="og:title" content="VALENTINO — Parfums Concept">
+  <meta property="og:description" content="Minimalist fragrance showcase inspired by modern clarity and Roman haute parfumerie. Portfolio concept only.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <!-- 1. Sticky Notion-Style Navbar (64px) -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#hero" class="brand" data-scroll-to="#hero" aria-label="Valentino Parfums Home">
+        <span class="brand__wordmark">VALENTINO</span>
+        <span class="brand__badge">Parfums</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#collection" class="nav-pill" data-scroll-to="#collection">Collection</a>
+        <a href="#notes" class="nav-pill" data-scroll-to="#notes">Notes</a>
+        <a href="#craft" class="nav-pill" data-scroll-to="#craft">Craft</a>
+        <a href="#compare" class="nav-pill" data-scroll-to="#compare">Compare</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#collection" class="btn btn--ghost btn--sm header-explore" data-scroll-to="#collection">Explore</a>
+        <button type="button" class="btn btn--primary btn--sm" id="bag-open-btn" aria-controls="bag-drawer" aria-expanded="false">
+          Bag (<span class="js-bag-count">0</span>)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- 2. Centered Notion-Style Hero + Framed Interactive Showcase Window -->
+    <section class="hero" id="hero" aria-label="Valentino Fragrance Showcase">
+      <div class="container">
+        <div class="hero-intro" data-hero-reveal>
+          <span class="eyebrow-pill">
+            <span class="accent-dot" aria-hidden="true"></span>
+            Haute Parfumerie · Concept
+          </span>
+          <h1 class="hero-title">Roman haute parfumerie.<br>Composed for modern ritual.</h1>
+          <p class="hero-subtitle">
+            Explore four signature Valentino compositions through structured olfactory notes, clean studio photography, and measured performance profiles.
+          </p>
+          <div class="hero-ctas">
+            <a href="#collection" class="btn btn--primary" data-scroll-to="#collection">Explore Collection</a>
+            <a href="#notes" class="btn btn--secondary" data-scroll-to="#notes">View Notes <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+
+        <!-- Horizontal Pill Tabs with Sliding Active Indicator -->
+        <div class="hero-tabs-wrap" data-hero-reveal>
+          <div class="pill-tabs" id="hero-tabs" role="tablist" aria-label="Select featured fragrance">
+            <span class="pill-tabs__indicator" id="hero-tab-indicator" aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <!-- Framed Showcase Window -->
+        <div class="showcase-window" id="hero-window" data-hero-reveal>
+          <div class="showcase-media">
+            <img
+              id="hero-bottle-img"
+              class="showcase-bottle-img"
+              src="./images/born-in-roma-uomo-intense.webp"
+              alt="Born in Roma Uomo Intense bottle"
+              width="1000"
+              height="1250"
+            >
+          </div>
+
+          <div class="showcase-body" id="hero-showcase-body">
+            <div class="showcase-top-meta">
+              <span class="meta-pill">
+                <span class="accent-dot" aria-hidden="true"></span>
+                <span id="hero-concentration">Eau de Parfum Intense</span>
+              </span>
+              <span class="meta-text" id="hero-wear">Evening</span>
+            </div>
+
+            <h2 class="showcase-title" id="hero-title">Born in Roma Uomo Intense</h2>
+            <p class="showcase-desc" id="hero-description">
+              A nocturnal study in contrast where cool aromatic lavandin meets dark bourbon vanilla infusion. Grounded by smoked vetiver, it carries understated warmth long after dusk.
+            </p>
+
+            <div class="summary-notes" id="hero-note-tags"></div>
+
+            <div class="showcase-purchase">
+              <div class="purchase-row">
+                <div class="volume-pills" id="hero-volume-pills" role="radiogroup" aria-label="Select volume">
+                  <button type="button" class="vol-pill" data-volume="30" role="radio" aria-checked="false">30 ml</button>
+                  <button type="button" class="vol-pill is-active" data-volume="50" role="radio" aria-checked="true">50 ml</button>
+                  <button type="button" class="vol-pill" data-volume="100" role="radio" aria-checked="false">100 ml</button>
+                </div>
+                <span class="showcase-price" id="hero-price">€130</span>
+              </div>
+
+              <button type="button" class="btn btn--primary btn--full" id="hero-add-btn">Add to Bag</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Minimal Collection & Craft Strip -->
+    <section class="pillars-strip" aria-label="Atelier hallmarks">
+      <div class="container pillars-inner" id="craft-pillars"></div>
+    </section>
+
+    <!-- 4. 12-Column Bento Grid ("Inside the Architecture") -->
+    <section class="bento-section" id="notes" aria-labelledby="bento-heading">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="section-eyebrow">Inside the Architecture</span>
+          <h2 class="section-title" id="bento-heading">Every note, structured clearly.</h2>
+          <p class="section-subtitle">
+            Switch between opening, core, and base layers for <strong id="bento-active-name">Born in Roma Uomo Intense</strong>.
+          </p>
+        </div>
+
+        <div class="bento-grid">
+          <!-- Wide Card (7 cols): Interactive Olfactory Pyramid Explorer -->
+          <div class="bento-card bento-card--wide" data-reveal>
+            <div class="bento-card__header">
+              <div>
+                <h3 class="bento-title">Olfactory Pyramid Explorer</h3>
+                <p class="bento-sub">Synced live with your selected fragrance.</p>
+              </div>
+              <div class="note-tabs" id="note-tabs" role="tablist" aria-label="Olfactory note layers">
+                <button type="button" class="note-tab is-active" data-stage="top" role="tab" aria-selected="true">Top Notes</button>
+                <button type="button" class="note-tab" data-stage="heart" role="tab" aria-selected="false">Heart Notes</button>
+                <button type="button" class="note-tab" data-stage="base" role="tab" aria-selected="false">Base Notes</button>
+              </div>
+            </div>
+
+            <div class="olfactory-panel" id="olfactory-panel">
+              <div class="olfactory-copy">
+                <span class="meta-pill meta-pill--plain" id="olfactory-origin">Madagascar</span>
+                <h4 class="olfactory-name" id="olfactory-name">Bourbon Vanilla Infusion</h4>
+                <p class="olfactory-desc" id="olfactory-desc">
+                  Hand-cured dark pods steeped without excess sugar for an immediate, dry amber warmth with subtle leathery nuance.
+                </p>
+              </div>
+              <div class="olfactory-media">
+                <img
+                  id="olfactory-img"
+                  src="./images/mood-vanilla.webp"
+                  alt="Bourbon Vanilla Infusion ingredient still life"
+                  width="800"
+                  height="1000"
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- Side Card (5 cols): Performance Profile -->
+          <div class="bento-card bento-card--side" data-reveal>
+            <div class="bento-card__header bento-card__header--stack">
+              <h3 class="bento-title">Performance Profile</h3>
+              <p class="bento-sub">Balanced wear ratings across intensity, skin longevity, and trail.</p>
+            </div>
+
+            <div class="metrics-list">
+              <div class="metric-item">
+                <div class="metric-item__head">
+                  <span class="metric-label">Intensity</span>
+                  <span class="metric-val" id="metric-intensity-val">90%</span>
+                </div>
+                <div class="metric-track"><span class="metric-fill" id="metric-intensity-bar"></span></div>
+              </div>
+
+              <div class="metric-item">
+                <div class="metric-item__head">
+                  <span class="metric-label">Longevity</span>
+                  <span class="metric-val" id="metric-longevity-val">88%</span>
+                </div>
+                <div class="metric-track"><span class="metric-fill" id="metric-longevity-bar"></span></div>
+              </div>
+
+              <div class="metric-item">
+                <div class="metric-item__head">
+                  <span class="metric-label">Sillage</span>
+                  <span class="metric-val" id="metric-sillage-val">85%</span>
+                </div>
+                <div class="metric-track"><span class="metric-fill" id="metric-sillage-bar"></span></div>
+              </div>
+            </div>
+
+            <div class="profile-pills">
+              <span class="meta-pill" id="profile-wear-pill">Evening</span>
+              <span class="meta-pill meta-pill--plain" id="profile-family-pill">Amber Fougère</span>
+            </div>
+          </div>
+
+          <!-- 3 Equal Craft Bento Cards (4 + 4 + 4 cols) -->
+          <div class="bento-card bento-card--third" id="craft" data-reveal>
+            <div class="bento-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="6" y="7" width="12" height="14" rx="2"/>
+                <path d="M9 7V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3"/>
+              </svg>
+            </div>
+            <span class="card-index">01 · The Flacon</span>
+            <h3 class="bento-title">Faceted Roman Glass</h3>
+            <p class="bento-sub">Architectural pyramid studs inspired by Roman stone palazzos, weighted cleanly at the crystal base.</p>
+          </div>
+
+          <div class="bento-card bento-card--third" data-reveal>
+            <div class="bento-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M12 7v5l3 2"/>
+              </svg>
+            </div>
+            <span class="card-index">02 · Maceration</span>
+            <h3 class="bento-title">Unhurried Aging</h3>
+            <p class="bento-sub">Forty-eight days of quiet cellar blending allow cold-pressed citrus, woods, and iris to fuse harmoniously.</p>
+          </div>
+
+          <div class="bento-card bento-card--third" data-reveal>
+            <div class="bento-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 3 21 12 12 21 3 12 12 3"/>
+              </svg>
+            </div>
+            <span class="card-index">03 · Couture Heritage</span>
+            <h3 class="bento-title">Tailored Restraint</h3>
+            <p class="bento-sub">Every edition balances unmistakable presence against modern clarity—never loud, always intentional.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Filterable Collection & Quick-Compare Section -->
+    <section class="collection-section" id="collection" aria-labelledby="collection-heading">
+      <div class="container" id="compare">
+        <div class="collection-head" data-reveal>
+          <div>
+            <span class="section-eyebrow">The Wardrobe</span>
+            <h2 class="section-title" id="collection-heading">Compare the collection.</h2>
+          </div>
+
+          <div class="filter-pills" id="filter-pills" role="tablist" aria-label="Filter collection">
+            <button type="button" class="filter-pill is-active" data-filter="All" role="tab" aria-selected="true">All</button>
+            <button type="button" class="filter-pill" data-filter="Uomo" role="tab" aria-selected="false">Uomo</button>
+            <button type="button" class="filter-pill" data-filter="Donna" role="tab" aria-selected="false">Donna</button>
+            <button type="button" class="filter-pill" data-filter="Intense" role="tab" aria-selected="false">Intense</button>
+          </div>
+        </div>
+
+        <div class="collection-grid" id="collection-grid"></div>
+      </div>
+    </section>
+
+    <!-- 6. Minimal Editorial Quote Band -->
+    <section class="quote-section" aria-label="Editorial statement">
+      <div class="container quote-inner" data-reveal>
+        <blockquote class="editorial-quote">
+          “Clarity is the quietest form of luxury. When every note has space to breathe, the fragrance becomes unmistakably yours.”
+        </blockquote>
+        <p class="quote-attr">Valentino Beauty · Rome</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- 7. Notion-Style 4-Column Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col footer-col--brand">
+        <div class="brand">
+          <span class="brand__wordmark">VALENTINO</span>
+          <span class="brand__badge">Parfums</span>
+        </div>
+        <p class="footer-text">Clean editorial fragrance study crafted with semantic HTML, modular CSS, and Vite.</p>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading">Explore</h3>
+        <ul class="footer-links">
+          <li><a href="#hero" data-scroll-to="#hero">Overview</a></li>
+          <li><a href="#collection" data-scroll-to="#collection">Collection</a></li>
+          <li><a href="#notes" data-scroll-to="#notes">Olfactory Notes</a></li>
+          <li><a href="#craft" data-scroll-to="#craft">Craftsmanship</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading">Editions</h3>
+        <ul class="footer-links" id="footer-editions"></ul>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading">Disclaimer</h3>
+        <p class="footer-text">
+          Unofficial Concept Redesign — created exclusively for portfolio demonstration. Not affiliated with Valentino.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Slide-Over Bag Drawer (localStorage, zero payment inputs) -->
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside
+    class="bag-drawer"
+    id="bag-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="bag-drawer-title"
+    hidden
+  >
+    <div class="bag-drawer__header">
+      <div>
+        <span class="card-index">Portfolio Demo</span>
+        <h2 class="bag-drawer__title" id="bag-drawer-title">Bag (<span class="js-bag-count">0</span>)</h2>
+      </div>
+      <button type="button" class="btn btn--ghost btn--sm" id="bag-close-btn" aria-label="Close bag">Close</button>
+    </div>
+
+    <div class="bag-drawer__body" id="bag-items-container"></div>
+
+    <div class="bag-drawer__footer" id="bag-drawer-footer">
+      <div class="bag-subtotal">
+        <span class="metric-label">Subtotal</span>
+        <span class="bag-subtotal__val" id="bag-subtotal">€0</span>
+      </div>
+      <button type="button" class="btn btn--primary btn--full" id="reserve-btn">Reserve Concept Selection</button>
+      <p class="bag-disclaimer">
+        Persisted locally via localStorage. Demonstration only — zero checkout or payment details are collected.
+      </p>
+    </div>
+
+    <div class="bag-confirmation" id="bag-confirmation" hidden>
+      <span class="eyebrow-pill">
+        <span class="accent-dot" aria-hidden="true"></span>
+        Portfolio Demo Reservation
+      </span>
+      <h3 class="bag-confirmation__title">Selection recorded</h3>
+      <p class="bag-confirmation__copy" id="bag-confirmation-copy">
+        Your demonstration selection has been saved locally in this browser.
+      </p>
+      <div class="bag-confirmation__ref" id="bag-confirmation-ref">REF · VHP-0000</div>
+      <button type="button" class="btn btn--secondary btn--full" id="bag-continue-btn">Continue Exploring</button>
+    </div>
+  </aside>
+
+  <script type="module" src="/src/js/main.js"></script>
+</body>
+</html>
